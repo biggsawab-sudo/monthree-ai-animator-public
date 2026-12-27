@@ -1,11 +1,12 @@
-"use client";
+'use client';
 
 import Link from "next/link";
-import { Clapperboard, Film, PackageCheck } from "lucide-react";
+import { Clapperboard, Film, PackageCheck, Layers } from "lucide-react";
 
 const links = [
   { href: "/storyboard", label: "Storyboard", icon: Clapperboard },
   { href: "/render", label: "Génération vidéo", icon: Film },
+  { href: "/batch-render", label: "File multi-plans", icon: Layers },
   { href: "/production-pack", label: "Pack production", icon: PackageCheck },
 ];
 
