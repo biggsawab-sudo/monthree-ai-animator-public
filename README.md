@@ -5,37 +5,49 @@ Studio web privé/public de création d'animations IA 2D/3D, de personnages et d
 ## Installer comme application
 
 Monthree est configuré comme une Progressive Web App (PWA). Après déploiement du site en HTTPS :
-- Sur Android, ouvrir le site dans Chrome, puis choisir **Installer l'application** ou **Ajouter à l'écran d'accueil** dans le menu du navigateur.
-- Sur ordinateur, utiliser l'icône d'installation affichée par le navigateur si disponible.
-- Sur iPhone, ouvrir dans Safari puis choisir **Partager → Sur l'écran d'accueil**.
+- Android : ouvrir le site dans Chrome puis choisir **Installer l'application** ou **Ajouter à l'écran d'accueil**.
+- Ordinateur : utiliser l'icône d'installation du navigateur si disponible.
+- iPhone : ouvrir dans Safari puis **Partager → Sur l'écran d'accueil**.
 
-La PWA utilise `public/manifest.webmanifest`, son icône `public/monthree-icon.svg` et un service worker `public/sw.js`. Le cache hors ligne est une base de navigation légère : les pages de génération et les fonctions serveur nécessitent une connexion Internet.
+La PWA fournit un shell et une navigation hors ligne limitée. Les pages de génération et les fonctions serveur nécessitent Internet.
 
 ## Fonctionnalités du studio
-- Prompt texte et image de référence pour préparer des scènes animées
-- Bibliothèque prévue de personnages et décors avec continuité visuelle
-- Storyboard multi-scènes, dialogues et réglages caméra
-- Prévisualisation et export MP4 à construire au fil des étapes
+- Prompts vidéo à partir de texte ou image
+- Bibliothèque de personnages et décors avec continuité visuelle
+- Storyboard multi-scènes, dialogues, durée et cadrage
+- Prévisualisation et suivi de génération
+- Génération via fal.ai Wan 2.7
 
-## Moteur IA
+## Moteur vidéo
+
 Le backend Next.js contient une intégration fal.ai Wan 2.7 :
 - `POST /api/generate` soumet une génération vidéo (texte ou image)
-- `GET /api/generate/{requestId}` suit l'état du job et récupère le résultat
-- La clé API est gérée côté serveur via `FAL_KEY`
+- `GET /api/generate/{requestId}` suit le job et récupère le résultat
+- La clé est gardée côté serveur dans `FAL_KEY`
 
-Les générations fal.ai sont facturées à l'usage et peuvent nécessiter un budget GPU. Ne jamais publier de clé API ni de variable `NEXT_PUBLIC_FAL_KEY`.
+Les générations fal.ai sont facturées à l'usage et peuvent nécessiter un budget. Ne publiez jamais de clé API.
+
+## Sauvegarde cloud — base prête
+
+Le studio utilise actuellement le stockage local du navigateur. Une migration Supabase sécurisée et son guide de configuration sont disponibles :
+- SQL : `supabase/migrations/20261227220000_studio_data.sql`
+- Guide : `docs/SUPABASE-CLOUD-SAVE.md`
+
+Cette migration prépare les données par compte avec Row Level Security (RLS), mais l'authentification et la synchronisation cloud dans l'interface restent à intégrer.
 
 ## Démarrer en local
+
 ```bash
 npm install
 cp .env.example .env.local
-# Renseigner FAL_KEY dans .env.local si l'API fal.ai est utilisée
+# Ajouter FAL_KEY dans .env.local si fal.ai est utilisé
 npm run dev
 ```
+
 Puis ouvrir http://localhost:3000.
 
-## Sécurité et coûts
-Avant une mise en production publique, prévoir authentification, quotas/crédits, historique persistant, stockage durable des vidéos, limites d'abus et éventuellement paiements. Le moteur open source auto-hébergé sera une étape distincte pour réduire la dépendance aux API facturées.
-
-## Stack
-Next.js App Router, React, TypeScript, fal.ai Queue API (Wan 2.7).
+## Documentation
+- [Moteur IA](docs/AI-ENGINE.md)
+- [Déploiement](docs/DEPLOYMENT.md)
+- [Application Android](docs/ANDROID-APP.md)
+- [Sauvegarde cloud Supabase](docs/SUPABASE-CLOUD-SAVE.md)
