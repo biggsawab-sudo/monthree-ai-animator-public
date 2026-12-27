@@ -2,16 +2,17 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Cloud, LogIn, LogOut, Save, Download } from "lucide-react";
+import { ArrowLeft, Cloud, LogIn, LogOut, Download } from "lucide-react";
 import { getSupabaseBrowserClient } from "@/lib/supabase-browser";
 
 type Category = "projects" | "characters" | "scenes" | "storyboards";
 const categories: Category[] = ["projects", "characters", "scenes", "storyboards"];
+// Match the exact keys used by src/lib/studio-store.ts.
 const localKeys: Record<Category, string> = {
   projects: "monthree.projects.v1",
   characters: "monthree.characters.v1",
   scenes: "monthree.scenes.v1",
-  storyboards: "monthree.storyboard.v1",
+  storyboards: "monthree.storyboards.v1",
 };
 
 export default function AccountPage() {
@@ -79,7 +80,7 @@ export default function AccountPage() {
     {!supabase ? <section style={panel}>
       <h2>Connexion Supabase à configurer</h2>
       <p>Ajoute <code>NEXT_PUBLIC_SUPABASE_URL</code> et <code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> dans l’environnement du site, puis exécute la migration SQL du dépôt.</p>
-      <p>Guide : <Link href="https://github.com/biggsawab-sudo/monthree-ai-animator-public/blob/main/docs/SUPABASE-CLOUD-SAVE.md" style={link}>Configuration cloud</Link></p>
+      <p>Guide : <a href="https://github.com/biggsawab-sudo/monthree-ai-animator-public/blob/main/docs/SUPABASE-CLOUD-SAVE.md" style={link}>Configuration cloud</a></p>
     </section> : userEmail ? <section style={panel}>
       <p>Connecté : <strong>{userEmail}</strong></p>
       <button style={primary} disabled={busy} onClick={saveCloud}><Cloud size={16}/> Sauvegarder sur le cloud</button>
