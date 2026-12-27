@@ -1,0 +1,52 @@
+name: Monthree Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'package.json'
+      - 'capacitor.config.ts'
+      - '.github/workflows/android-apk.yml'
+
+jobs:
+  android-debug-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Configure hosted Monthree URL
+        run: |
+          if [ -z "${MONTHREE_APP_URL}" ]; then
+            echo "Set the GitHub Actions secret MONTHREE_APP_URL to the HTTPS Vercel site before building the Android wrapper."
+            exit 1
+          fi
+          echo "MONTHREE_APP_URL=${MONTHREE_APP_URL}" >> "$GITHUB_ENV"
+        env:
+          MONTHREE_APP_URL: ${{ secrets.MONTHREE_APP_URL }}
+      - name: Add and sync Capacitor Android
+        run: npx cap add android && npx cap sync android
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Build debug APK
+        run: cd android && ./gradlew assembleDebug
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: monthree-ai-animator-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
