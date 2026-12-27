@@ -1,0 +1,20 @@
+{
+  "name": "Monthree AI Animator",
+  "short_name": "Monthree",
+  "description": "Studio de création vidéo IA 2D et 3D avec personnages, scènes et storyboard.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#09090f",
+  "theme_color": "#09090f",
+  "icons": [
+    {
+      "src": "/monthree-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
