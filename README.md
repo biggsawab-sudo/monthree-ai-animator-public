@@ -1,39 +1,26 @@
 # Monthree AI Animator 🎬
 
-Studio web privé/public de création d’animations IA 2D/3D, personnages, décors, storyboard multi-scènes et génération de clips.
+Studio web privé/public de création d’animations IA 2D/3D, personnages, décors, storyboard multi-scènes, génération vidéo, organisation et assemblage.
 
-## Fonctions
-- Projets, personnages et décors, avec bibliothèque locale.
-- Storyboard multi-plans et prompt de continuité visuelle.
-- Génération texte→vidéo et image→vidéo via fal.ai Wan 2.7, avec suivi d’état.
-- File de génération multi-plans : soumission successive, suivi automatique, preview et liens de téléchargement par clip (`/batch-render`).
-- Pack de production exportable en JSON/TXT.
-- PWA installable et configuration de wrapper Android Capacitor.
-- Page de compte et préparation à la sauvegarde cloud Supabase.
+## Outils
+- Génération vidéo IA via fal.ai (clé serveur `FAL_KEY` requise).
+- File multi-plans et suivi des jobs.
+- Organisateur de clips et export storyboard/EDL.
+- **Assemblage MP4 réel** sur l'appareil via FFmpeg WebAssembly : page `/mp4-studio`, clips locaux, réencodage H.264 720p/30fps, téléchargement final. Cette première version n'inclut pas l'audio des clips.
+- PWA et préparation Android avec Capacitor.
+- Compte Supabase et sauvegarde/restauration cloud manuelle (configuration requise).
+- Page abonnements / Checkout Stripe en préparation de configuration.
 
-## Installation
+## Développement
 ```bash
 npm install
-cp .env.example .env.local
-# Ajouter FAL_KEY côté serveur si la génération fal.ai est utilisée
 npm run dev
-```
-Ouvrir http://localhost:3000.
-
-## Génération vidéo
-Le backend utilise fal.ai Wan 2.7. Les appels de génération sont facturés par le fournisseur et requièrent une clé `FAL_KEY` configurée uniquement côté serveur. Il n’existe pas de génération hébergée gratuite et illimitée garantie.
-
-## Multi-plans
-Ouvrir `/batch-render`, renseigner chaque prompt, puis lancer la file. Chaque job est soumis et suivi automatiquement, les clips terminés sont accessibles individuellement. Le montage/assemblage final en MP4 unique, la musique et les transitions restent à réaliser dans une prochaine version.
-
-## Sauvegarde cloud
-Consulter `docs/SUPABASE-CLOUD-SAVE.md` et appliquer la migration `supabase/migrations/20261227220000_studio_data.sql`. La sauvegarde cloud n’est pas activée tant que les clés Supabase de l’utilisateur ne sont pas configurées.
-
-## Build & déploiement
-```bash
 npm run build
 ```
-Déploiement possible sur Vercel ou autre hébergeur Next.js. Voir `docs/DEPLOYMENT.md`. Le site n’est pas automatiquement déployé depuis ce dépôt.
 
-## Application Android
-La configuration Capacitor est présente; voir `docs/ANDROID-APP.md`. Une APK signée et testée n’est pas encore fournie.
+## Configuration
+Copier `.env.example` vers `.env.local` et remplir uniquement les secrets des fournisseurs réellement connectés. Ne jamais commiter les clés.
+
+Voir `docs/MP4-ASSEMBLY.md`, `docs/SUPABASE-CLOUD-SAVE.md`, `docs/DEPLOYMENT.md` et `docs/ANDROID.md`.
+
+Le moteur de génération, le paiement, la sauvegarde cloud et la publication nécessitent les comptes/clefs fournisseurs correspondants. Les builds GitHub valident le code mais ne signifient pas qu'un site ou APK a été publié.
