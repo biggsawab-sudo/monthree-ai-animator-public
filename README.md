@@ -33,7 +33,7 @@ Le studio utilise actuellement le stockage local du navigateur. Une migration Su
 - SQL : `supabase/migrations/20261227220000_studio_data.sql`
 - Guide : `docs/SUPABASE-CLOUD-SAVE.md`
 
-Cette migration prépare les données par compte avec Row Level Security (RLS), mais l'authentification et la synchronisation cloud dans l'interface restent à intégrer.
+La page `/account` permet désormais l'inscription/connexion et la sauvegarde/restauration cloud manuelle. La migration prépare les données par compte avec Row Level Security (RLS). La synchronisation automatique reste à intégrer.
 
 ## Démarrer en local
 
