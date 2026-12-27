@@ -1,53 +1,39 @@
 # Monthree AI Animator 🎬
 
-Studio web privé/public de création d'animations IA 2D/3D, de personnages et de scènes, avec storyboard et vidéos verticales ou horizontales.
+Studio web privé/public de création d’animations IA 2D/3D, personnages, décors, storyboard multi-scènes et génération de clips.
 
-## Installer comme application
+## Fonctions
+- Projets, personnages et décors, avec bibliothèque locale.
+- Storyboard multi-plans et prompt de continuité visuelle.
+- Génération texte→vidéo et image→vidéo via fal.ai Wan 2.7, avec suivi d’état.
+- File de génération multi-plans : soumission successive, suivi automatique, preview et liens de téléchargement par clip (`/batch-render`).
+- Pack de production exportable en JSON/TXT.
+- PWA installable et configuration de wrapper Android Capacitor.
+- Page de compte et préparation à la sauvegarde cloud Supabase.
 
-Monthree est configuré comme une Progressive Web App (PWA). Après déploiement du site en HTTPS :
-- Android : ouvrir le site dans Chrome puis choisir **Installer l'application** ou **Ajouter à l'écran d'accueil**.
-- Ordinateur : utiliser l'icône d'installation du navigateur si disponible.
-- iPhone : ouvrir dans Safari puis **Partager → Sur l'écran d'accueil**.
-
-La PWA fournit un shell et une navigation hors ligne limitée. Les pages de génération et les fonctions serveur nécessitent Internet.
-
-## Fonctionnalités du studio
-- Prompts vidéo à partir de texte ou image
-- Bibliothèque de personnages et décors avec continuité visuelle
-- Storyboard multi-scènes, dialogues, durée et cadrage
-- Prévisualisation et suivi de génération
-- Génération via fal.ai Wan 2.7
-
-## Moteur vidéo
-
-Le backend Next.js contient une intégration fal.ai Wan 2.7 :
-- `POST /api/generate` soumet une génération vidéo (texte ou image)
-- `GET /api/generate/{requestId}` suit le job et récupère le résultat
-- La clé est gardée côté serveur dans `FAL_KEY`
-
-Les générations fal.ai sont facturées à l'usage et peuvent nécessiter un budget. Ne publiez jamais de clé API.
-
-## Sauvegarde cloud — base prête
-
-Le studio utilise actuellement le stockage local du navigateur. Une migration Supabase sécurisée et son guide de configuration sont disponibles :
-- SQL : `supabase/migrations/20261227220000_studio_data.sql`
-- Guide : `docs/SUPABASE-CLOUD-SAVE.md`
-
-La page `/account` permet désormais l'inscription/connexion et la sauvegarde/restauration cloud manuelle. La migration prépare les données par compte avec Row Level Security (RLS). La synchronisation automatique reste à intégrer.
-
-## Démarrer en local
-
+## Installation
 ```bash
 npm install
 cp .env.example .env.local
-# Ajouter FAL_KEY dans .env.local si fal.ai est utilisé
+# Ajouter FAL_KEY côté serveur si la génération fal.ai est utilisée
 npm run dev
 ```
+Ouvrir http://localhost:3000.
 
-Puis ouvrir http://localhost:3000.
+## Génération vidéo
+Le backend utilise fal.ai Wan 2.7. Les appels de génération sont facturés par le fournisseur et requièrent une clé `FAL_KEY` configurée uniquement côté serveur. Il n’existe pas de génération hébergée gratuite et illimitée garantie.
 
-## Documentation
-- [Moteur IA](docs/AI-ENGINE.md)
-- [Déploiement](docs/DEPLOYMENT.md)
-- [Application Android](docs/ANDROID-APP.md)
-- [Sauvegarde cloud Supabase](docs/SUPABASE-CLOUD-SAVE.md)
+## Multi-plans
+Ouvrir `/batch-render`, renseigner chaque prompt, puis lancer la file. Chaque job est soumis et suivi automatiquement, les clips terminés sont accessibles individuellement. Le montage/assemblage final en MP4 unique, la musique et les transitions restent à réaliser dans une prochaine version.
+
+## Sauvegarde cloud
+Consulter `docs/SUPABASE-CLOUD-SAVE.md` et appliquer la migration `supabase/migrations/20261227220000_studio_data.sql`. La sauvegarde cloud n’est pas activée tant que les clés Supabase de l’utilisateur ne sont pas configurées.
+
+## Build & déploiement
+```bash
+npm run build
+```
+Déploiement possible sur Vercel ou autre hébergeur Next.js. Voir `docs/DEPLOYMENT.md`. Le site n’est pas automatiquement déployé depuis ce dépôt.
+
+## Application Android
+La configuration Capacitor est présente; voir `docs/ANDROID-APP.md`. Une APK signée et testée n’est pas encore fournie.
