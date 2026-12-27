@@ -1,4 +1,5 @@
 const FAL_MODEL = "fal-ai/wan/v2.7";
+const FAL_QUEUE_APP = "fal-ai/wan";
 
 function falHeaders() {
   const key = process.env.FAL_KEY;
@@ -53,8 +54,7 @@ export async function getVideoStatus(requestId: string) {
   if (!/^[a-zA-Z0-9-]{12,80}$/.test(requestId)) {
     throw new Error("Invalid generation request ID.");
   }
-  const model = FAL_MODEL + "/text-to-video";
-  const statusUrl = `https://queue.fal.run/${FAL_MODEL}/requests/${requestId}/status`;
+  const statusUrl = `https://queue.fal.run/${FAL_QUEUE_APP}/requests/${requestId}/status`;
   const statusResponse = await fetch(statusUrl, {
     headers: falHeaders(),
     cache: "no-store",
@@ -65,7 +65,7 @@ export async function getVideoStatus(requestId: string) {
   if (status.status !== "COMPLETED") return { requestId, status: status.status };
 
   const resultResponse = await fetch(
-    `https://queue.fal.run/${FAL_MODEL}/requests/${requestId}`,
+    `https://queue.fal.run/${FAL_QUEUE_APP}/requests/${requestId}`,
     { headers: falHeaders(), cache: "no-store" },
   );
   const result = await resultResponse.json();
