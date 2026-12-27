@@ -22,7 +22,7 @@ export default function Home() {
       <div className="brand"><div className="brand-mark"><Sparkles size={20}/></div><div><strong>monthree</strong><small>AI ANIMATOR</small></div></div>
       <div className="workspace"><span className="workspace-dot"/> Studio créatif <ChevronDown size={15}/></div>
       <p className="nav-label">ESPACE DE CRÉATION</p>
-      <nav><a className="active" href="/"><WandSparkles size={18}/> Générateur IA</a><a href="/projects"><Film size={18}/> Mes projets</a><a href="/characters"><Users size={18}/> Personnages</a><a href="/scenes"><Layers3 size={18}/> Décors & scènes</a><a href="/storyboard"><Clapperboard size={18}/> Storyboard</a><a href="/render"><MonitorPlay size={18}/> Rendu vidéo</a></nav>
+      <nav><a className="active" href="/"><WandSparkles size={18}/> Générateur IA</a><a href="/projects"><Film size={18}/> Mes projets</a><a href="/characters"><Users size={18}/> Personnages</a><a href="/scenes"><Layers3 size={18}/> Décors & scènes</a><a href="/storyboard"><Clapperboard size={18}/> Storyboard</a><a href="/render"><MonitorPlay size={18}/> Rendu vidéo</a><a href="/account">☁️ Compte & sauvegarde cloud</a></nav>
       <div className="side-bottom"><a href="/render"><Settings size={18}/> Moteur de rendu</a><a href="/projects"><CircleHelp size={18}/> Centre de création</a><div className="profile"><div className="avatar">M</div><div><b>Mon studio</b><small>Plan créatif</small></div><ChevronDown size={16}/></div></div>
     </aside>
     <section className="main-area">
