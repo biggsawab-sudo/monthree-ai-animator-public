@@ -24,11 +24,12 @@ jobs:
         run: npm install
       - name: Configure hosted Monthree URL
         run: |
-          if [ -z "${MONTHREE_APP_URL}" ]; then
-            echo "Set the GitHub Actions secret MONTHREE_APP_URL to the HTTPS Vercel site before building the Android wrapper."
+          APP_URL="${MONTHREE_APP_URL:-https://monthree-ai-animator-public.vercel.app}"
+          if [[ ! "$APP_URL" =~ ^https:// ]]; then
+            echo "MONTHREE_APP_URL must be an HTTPS URL."
             exit 1
           fi
-          echo "MONTHREE_APP_URL=${MONTHREE_APP_URL}" >> "$GITHUB_ENV"
+          echo "MONTHREE_APP_URL=$APP_URL" >> "$GITHUB_ENV"
         env:
           MONTHREE_APP_URL: ${{ secrets.MONTHREE_APP_URL }}
       - name: Add and sync Capacitor Android
