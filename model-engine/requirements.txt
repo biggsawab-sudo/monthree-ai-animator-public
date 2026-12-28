@@ -1,0 +1,10 @@
+fastapi==0.115.12
+uvicorn[standard]==0.34.0
+pydantic==2.10.6
+torch==2.5.1
+torchvision==0.20.1
+diffusers==0.32.2
+transformers==4.49.0
+accelerate==1.4.0
+safetensors==0.5.3
+imageio[ffmpeg]==2.37.0
