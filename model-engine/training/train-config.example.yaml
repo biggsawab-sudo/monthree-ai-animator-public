@@ -1,0 +1,25 @@
+# Illustrative starter settings. Validate compatibility against the exact Wan training
+# implementation and GPU memory before launching a paid training run.
+base_model: Wan-AI/Wan2.1-T2V-1.3B-Diffusers
+dataset_manifest: manifest.jsonl
+output_dir: outputs/monthree-wan21-style-lora
+training_method: lora
+adapter:
+  rank: 16
+  alpha: 16
+  target_modules: [to_q, to_k, to_v, to_out.0]
+training:
+  resolution: 480x832
+  frames_per_clip: 49
+  learning_rate: 0.00001
+  epochs: 3
+  batch_size: 1
+  gradient_accumulation_steps: 4
+  gradient_checkpointing: true
+  mixed_precision: bf16
+  validation_interval: 100
+  save_interval: 250
+  seed: 42
+# Not a ready-to-run command: Wan training scripts differ by repo/version.
+# Before training, benchmark VRAM, confirm dataset paths/license, and run a tiny
+# smoke-test batch. Keep style and character LoRAs separated initially.
